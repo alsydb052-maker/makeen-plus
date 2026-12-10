@@ -15,7 +15,8 @@ jobs:
 
       - name: Unzip MakeenSard v3 project
         run: |
-          ZIP_FILE=$(ls -t MakeenSard-v4*.zip | head -n 1)
+          ZIP_FILE=$(ls MakeenSard-v*.zip | sort -V | tail -n 1)
+
           echo "Using zip: $ZIP_FILE"
           unzip -o "$ZIP_FILE"
 
