@@ -1,4 +1,4 @@
-name: Build MakeenSard v3 APK
+name: Build MakeenSard v4 APK
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
 
       - name: Unzip MakeenSard v3 project
         run: |
-          ZIP_FILE=$(ls -t MakeenSard-v3*.zip | head -n 1)
+          ZIP_FILE=$(ls -t MakeenSard-v4*.zip | head -n 1)
           echo "Using zip: $ZIP_FILE"
           unzip -o "$ZIP_FILE"
 
@@ -33,8 +33,8 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
-      - name: Upload MakeenSard v3 APK
+      - name: Upload MakeenSard v4 APK
         uses: actions/upload-artifact@v4
         with:
-          name: MakeenSard-v3-APK
+          name: MakeenSard-v4-APK
           path: app/build/outputs/apk/debug/app-debug.apk
